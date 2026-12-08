@@ -157,6 +157,36 @@ body.light .stat-highlight{
   .nav-menu,.stats,.manual-layout{column-gap:12px!important}
 }
 
+
+/* Mobile usability: stack manual form sections and prevent iOS focus zoom */
+@media(max-width:600px){
+  .manual-layout{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;align-items:stretch!important}
+  .manual-layout>.card{width:100%;min-width:0}
+  .manual-layout .field-grid{grid-template-columns:minmax(0,1fr)!important}
+  .manual-layout .product input,
+  .manual-layout .field input,
+  .manual-layout input,
+  .manual-layout select,
+  .manual-layout textarea{font-size:16px!important}
+  #tab-manual input,#tab-manual select,#tab-manual textarea{font-size:16px!important}
+}
+/* Receipt: force opaque, high-contrast text in generated item breakdown */
+#capture{background:#fff!important;color:#202b45!important;opacity:1!important;filter:none!important}
+#capture .compact-item{
+  background:#f4f6fb!important;color:#202b45!important;
+  border:1px solid #d8deea!important;opacity:1!important;
+  -webkit-text-fill-color:#202b45!important;text-shadow:none!important;
+}
+#capture .compact-item *,
+#capture .compact-item b,
+#capture .compact-item span{
+  color:#202b45!important;opacity:1!important;filter:none!important;
+  -webkit-text-fill-color:#202b45!important;text-shadow:none!important;
+  font-weight:700!important;
+}
+#capture .compact-item b{font-weight:850!important}
+#capture .compact-item{font-size:14px!important;line-height:1.6!important}
+
 </style><body class="dark">
 <div class="app-shell">
   <header class="topbar">
@@ -322,7 +352,7 @@ function generateManual(){
         if(n && h){
             let netto = Math.round(h * factor);
             wa += n + " : " + rp(netto) + "\n";
-            rows += '<div class="compact-item"><b>'+n+'</b><br>'+rp(h)+' → <b>'+rp(netto)+'</b></div>';
+            rows += '<div class="compact-item" style="display:block;padding:10px 12px;margin:8px 0;border:1px solid #d8deea;border-radius:9px;background:#f4f6fb;color:#202b45!important;font-size:14px;line-height:1.6;font-weight:700;opacity:1!important;-webkit-text-fill-color:#202b45"><b style="color:#202b45!important;font-weight:850;opacity:1!important;-webkit-text-fill-color:#202b45">'+n+'</b><br><span style="color:#202b45!important;opacity:1!important;-webkit-text-fill-color:#202b45">'+rp(h)+' → </span><b style="color:#202b45!important;font-weight:850;opacity:1!important;-webkit-text-fill-color:#202b45">'+rp(netto)+'</b></div>';
         }
     });
     
@@ -365,7 +395,7 @@ function generateManual(){
 function downloadManualPNG(){
     const captureEl = document.getElementById('capture');
     if(!captureEl) return;
-    html2canvas(captureEl, {scale:4, useCORS:true}).then(c => {
+    html2canvas(captureEl, {scale:3, useCORS:true, backgroundColor:'#ffffff', allowTaint:false, logging:false}).then(c => {
         let a = document.createElement('a');
         a.href = c.toDataURL();
         a.download = 'twidybill-manual.png';
