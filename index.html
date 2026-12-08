@@ -7,891 +7,120 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
-:root{--bg:#f4efe8;--card:#fff;--text:#3d2518;--accent:#7b4a2f}
-.dark{--bg:#1b1714;--card:#2a241f;--text:#f2e6d8;--accent:#c58b62}
-body{font-family:Segoe UI,Arial;margin:0;background:var(--bg);color:var(--text);transition: background 0.3s, color 0.3s;}
-.wrap{max-width:1100px;margin:auto;padding:20px}
-.card{background:var(--card);padding:24px;border-radius:24px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
-.hero{text-align:center}
+:root{color-scheme:dark;--ink:#f5f6ff;--muted:#aab5df;--line:rgba(151,169,255,.17);--panel:rgba(17,26,70,.76);--purple:#8756ff;--blue:#477bff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 74% 8%,rgba(49,83,220,.34),transparent 32%),radial-gradient(ellipse at 8% 40%,rgba(108,47,218,.22),transparent 38%),linear-gradient(135deg,#070b22,#101747 58%,#090f2d);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px}
+body.dark{filter:none}button,input{font:inherit}button{cursor:pointer;border:0}.app-shell{position:relative;z-index:1;max-width:1500px;margin:auto;min-height:100vh}.topbar{height:72px;padding:0 clamp(18px,4vw,58px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(155,170,255,.13);background:rgba(7,11,34,.68);backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:21px;font-weight:850;letter-spacing:-.7px}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(140deg,#9d55ff,#456bff);box-shadow:0 5px 22px #624cff66}.brand-accent{color:#a984ff}.brand small{font-size:9px;letter-spacing:2px;color:#8e9bd0;margin:5px 0 0 1px}.topbar-right{display:flex;align-items:center;gap:9px;color:#9da9d3;font-size:12px}.live-dot{width:7px;height:7px;border-radius:50%;background:#56e3b1;box-shadow:0 0 12px #56e3b1}.theme-toggle{margin-left:12px;border:1px solid var(--line);background:#17214c;color:#dce3ff;border-radius:10px;padding:8px 12px}
+.wrap{max-width:1240px;margin:auto;padding:34px 28px 60px}.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;min-height:330px;padding:38px 48px;margin-bottom:48px;border:1px solid rgba(144,157,255,.18);border-radius:28px;background:linear-gradient(110deg,rgba(13,20,59,.97),rgba(25,29,91,.83));box-shadow:0 25px 70px #02061c66}.hero-glow{position:absolute;width:460px;height:360px;right:4%;top:-42%;border-radius:50%;background:#604cff30;filter:blur(65px);pointer-events:none}.hero-copy{position:relative;z-index:2}.eyebrow,.section-kicker,.step-label{font-size:10px;font-weight:800;letter-spacing:1.8px;color:#a994ff}.eyebrow{display:inline-flex;gap:7px;align-items:center;border:1px solid #8c72ff66;background:#7654ff1c;padding:8px 13px;border-radius:30px}.hero h1{font-size:clamp(38px,5vw,58px);line-height:1.04;letter-spacing:-2.8px;margin:20px 0 14px}.hero h1 span{background:linear-gradient(90deg,#a46cff,#5db8ff);color:transparent;background-clip:text}.hero p{max-width:510px;color:#bdc8eb;font-size:14px;line-height:1.8;margin:0}.hero-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.hero-pills span{font-size:11px;color:#d5dcff;background:#ffffff0b;border:1px solid #ffffff18;border-radius:30px;padding:8px 11px}
+.hero-art{height:250px;position:relative;display:grid;place-items:center}.orbit{position:absolute;border:1px solid #8792ff55;border-radius:50%;transform:rotate(-18deg)}.orbit-one{width:390px;height:180px}.orbit-two{width:330px;height:230px;transform:rotate(27deg)}.receipt-card{position:relative;z-index:1;width:min(340px,90%);padding:21px 23px;border:1px solid #9aa9ff80;border-radius:20px;background:linear-gradient(145deg,#202d77,#151b55);box-shadow:0 20px 55px #02061c88,0 0 35px #6b5cff40;transform:rotate(-4deg)}.receipt-top{display:flex;align-items:center;gap:9px;color:#aebaf1;font-size:9px;font-weight:800;letter-spacing:1.2px}.receipt-logo{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:linear-gradient(140deg,#9c55ff,#4775ff);color:white;font-size:13px}.receipt-top i{margin-left:auto;font-style:normal}.receipt-label{margin-top:19px;color:#aab7e8;font-size:11px}.receipt-total{font-size:30px;font-weight:850;letter-spacing:-1px;margin:2px 0 15px}.receipt-line{display:flex;justify-content:space-between;color:#bdc7eb;font-size:11px;margin:8px 0}.receipt-line b{color:#fff}.receipt-line .discount{color:#65e2b1}.receipt-divider{border-top:1px dashed #aab5e955;margin:14px 0}.receipt-users{display:flex;align-items:center}.avatar{display:grid;place-items:center;width:25px;height:25px;border:2px solid #202d77;border-radius:50%;font-size:9px;font-weight:800;margin-right:-5px}.a1{background:#9c69ff}.a2{background:#37b7d7}.a3{background:#f39d68}.receipt-more{font-size:10px;color:#b9c4ee;margin-left:12px}.receipt-foot{margin-top:14px;padding:9px 10px;border-radius:9px;background:#ffffff0b;color:#bfcaff;font-size:10px}.receipt-foot span{color:#5ce0ae;margin-right:5px}.float-chip{position:absolute;z-index:2;padding:10px 13px;border:1px solid #9c9dff55;border-radius:12px;background:#202d70;color:#e6eaff;font-size:10px;font-weight:700;box-shadow:0 8px 25px #03072277}.chip-ai{right:1%;top:20px}.chip-split{left:0;bottom:22px}
+.workspace-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.workspace-head h2{font-size:25px;letter-spacing:-.8px;margin:6px 0}.workspace-head p{color:#aab5dc;font-size:13px;margin:0}.workspace-note{font-size:11px;color:#9eabd2;display:flex;align-items:center;gap:8px;padding-bottom:5px}.nav-menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}.nav-btn{display:flex;align-items:center;gap:13px;text-align:left;padding:15px 18px;border-radius:16px;background:#101942b8;color:#bfc9ed;border:1px solid var(--line);transition:.2s}.nav-btn:hover{border-color:#9a7bff77;background:#1a2353}.nav-btn.active{background:linear-gradient(110deg,#382477,#1b367b);border-color:#9276ff;box-shadow:0 8px 28px #5844cf2b;color:#fff}.tab-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#ffffff12;color:#c6aaff;font-size:20px}.nav-btn b,.nav-btn small{display:block}.nav-btn b{font-size:13px}.nav-btn small{font-size:10px;color:#a8b4dc;margin-top:4px;font-weight:400}.tab-arrow{margin-left:auto;font-size:18px;color:#b7a3ff}.tab-content{display:none}.tab-content.active{display:block}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}.stat,.card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(22,33,83,.9),rgba(13,21,58,.92));box-shadow:0 15px 40px #02061c35;backdrop-filter:blur(15px)}.stat{padding:18px 22px}.stat-highlight{background:linear-gradient(115deg,#28215f,#17366c)}.stat-top{display:flex;align-items:center;gap:8px;color:#9eabd7;font-size:9px;font-weight:800;letter-spacing:1.5px}.stat-icon{font-size:17px;color:#a98bff}.stat-label{font-size:11px;color:#b5c0e4;margin-top:12px}.stat h3{font-size:25px;letter-spacing:-.7px;margin:4px 0;color:#fff}.stat-foot{font-size:10px;color:#8f9bc6}
+.manual-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:16px;align-items:start}.card{padding:24px;margin-bottom:16px}.card-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}.card-heading h2{font-size:19px;letter-spacing:-.5px;margin:6px 0}.card-heading p{font-size:11px;color:#9eabd2;margin:0;line-height:1.6}.heading-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#8b6cff20;color:#bda7ff;font-size:20px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 12px}.field{display:block;min-width:0}.field>span{display:block;color:#d8def7;font-size:11px;font-weight:650;margin-bottom:7px}.field em{font-style:normal;color:#8997c2;font-size:9px;font-weight:400;margin-left:4px}.field input,.input-prefix{width:100%;height:42px;border:1px solid #a3b2ff2b;border-radius:10px;background:#080f32a8;color:#f5f7ff;outline:none}.field input{padding:0 12px;font-size:11px}.field input::placeholder{color:#7381b0}.field input:focus,.input-prefix:focus-within{border-color:#9275ff;box-shadow:0 0 0 3px #8764ff20}.input-prefix{display:flex;align-items:center;padding:0 11px;gap:8px}.input-prefix b{font-size:10px;color:#9cace0}.input-prefix input{border:0!important;box-shadow:none!important;background:transparent;padding:0;min-width:0}.upload-inline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#ffffff06}.upload-inline b,.upload-inline small{display:block}.upload-inline b{font-size:11px}.upload-inline small{font-size:10px;color:#9ba8d0;margin-top:4px}.file-button,.add-product{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border-radius:9px;border:1px solid #9a7bff66;background:#7654ff1c;color:#d7cbff;font-size:10px;font-weight:700;cursor:pointer}.visually-hidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.privacy{display:flex;gap:10px;align-items:center;margin-top:13px;padding:12px;border:1px solid #54bfa333;border-radius:12px;background:#35c59a0c;color:#70dfbd}.privacy b,.privacy small{display:block}.privacy b{font-size:10px}.privacy small{font-size:9px;color:#a5cbbb;margin-top:3px}.privacy>span{font-size:18px}.product-head{display:grid;grid-template-columns:2fr 1fr;gap:10px;padding:0 2px 8px;color:#91a0d0;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.7px}#products{display:grid;gap:9px}.product{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:0}.product input{width:100%;min-width:0;height:40px;padding:0 11px;border:1px solid #a3b2ff2b;border-radius:9px;background:#080f32a8;color:#fff;font-size:11px}.product input:focus{outline:none;border-color:#9275ff}.add-product{width:100%;margin-top:12px;background:#ffffff08;border-style:dashed;border-color:#8b9ce755}.product-tip{display:flex;gap:8px;margin:17px 0;padding:12px;border-radius:11px;background:#8465ff12;color:#aebbe4;font-size:10px;line-height:1.5}.product-tip span{color:#b79bff}.generate-button,.scan-button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 16px;border-radius:11px;background:linear-gradient(100deg,#8548f7,#456fff);color:white;font-size:12px;font-weight:750;box-shadow:0 8px 24px #6047e844}.generate-button b,.scan-button b{font-size:18px}
+#hasilManual{margin-top:16px}#hasilManual #capture{width:min(420px,100%);padding:24px;background:#fff;color:#26304b;border-radius:18px;box-shadow:0 18px 40px #02061c66}#hasilManual #capture h1,#hasilManual #capture h3{color:#25305a}#hasilManual #capture p{color:#596481}#hasilManual #capture .card{background:#f7f8ff;color:#293454;border:1px solid #e4e7f5;box-shadow:none}#hasilManual #capture .total{background:#efedff;color:#34305d}#hasilManual #capture .big{color:#6d4de0}#hasilManual .watermark{color:#66708c}#hasilManual>div:last-child{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.primary{background:linear-gradient(100deg,#8548f7,#456fff);color:#fff}.scan-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.drop-zone{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px dashed #8796e877;border-radius:16px;background:radial-gradient(ellipse at 50% 10%,#7661ff1b,transparent 65%),#080f32a0;text-align:center;cursor:pointer;padding:20px;transition:.2s}.drop-zone:hover{border-color:#ac8dff;background-color:#1a2051}.upload-illustration{position:relative;width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(140deg,#7c4cf4,#3f75ff);box-shadow:0 8px 28px #6047e855;margin-bottom:12px}.upload-illustration span{font-size:26px;color:#fff}.upload-illustration i{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#b48aff;color:#fff;font-style:normal;font-size:11px}.drop-zone>b{font-size:13px}.drop-zone p{margin:6px 0;color:#b3bee5;font-size:10px}.drop-zone u{color:#b99aff}.drop-zone small{font-size:9px;color:#8795c4}.preview-container{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.preview-item{position:relative}.preview-item img,.preview-item .pdf-badge{width:60px;height:60px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}.preview-item .pdf-badge{display:grid;place-items:center;background:#442d6c;color:#e9dfff}.remove-btn{position:absolute;right:-6px;top:-6px;width:19px;height:19px;padding:0;border-radius:50%;background:#ef5578;color:#fff}.scan-settings{padding:19px;border:1px solid var(--line);border-radius:15px;background:#ffffff06}.settings-icon{width:34px;height:34px;display:grid;place-items:center;background:#8b65ff24;color:#c1a5ff;border-radius:10px;font-size:18px}.scan-settings h3{font-size:14px;margin:10px 0 17px}.scan-settings .field{margin-bottom:14px}.scan-button{margin-top:17px}.status-text{font-size:10px;color:#9ee5c9;text-align:center;min-height:15px}.secure-note{font-size:9px;color:#8290bd}.ai-icon{background:#7252ff30}.result-heading{align-items:center}.result-heading .add-product{width:auto;margin:0}.table-container{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:10px;color:#dce3ff;background:transparent}th,td{padding:11px 9px;text-align:left;border-bottom:1px solid #9eafff1c;vertical-align:middle}th{background:#7586e51b;color:#aebce9;font-size:9px;white-space:nowrap}.table-input{max-width:100%;padding:7px 8px;border:1px solid #9baeff33;border-radius:7px;background:#080f32;color:#fff;font-size:10px}.table-input.qty{width:42px}.table-input.price{width:95px}.empty-row{text-align:center;color:#8f9cc6;padding:28px}.ocr-bottom{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:15px}.summary-box{padding:14px;border:1px solid #9478ff38;border-radius:13px;background:#7556ff13;color:#dce2ff}.summary-box h4{font-size:11px;color:#c2adff;margin:0 0 9px}.summary-box #perUserSummary{font-size:10px;line-height:1.7}.ocr-totals{padding:14px;border:1px solid var(--line);border-radius:13px;background:#ffffff05}.ocr-totals>div{display:flex;justify-content:space-between;gap:8px;margin:5px 0;font-size:10px;color:#aab6df}.ocr-totals b{color:#fff}.text-accent{color:#b99aff!important}.export-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px;padding-top:15px;border-top:1px solid var(--line);font-size:11px;color:#aeb9df}.export-actions>div{display:flex;flex-wrap:wrap;gap:7px}.export-actions button,#hasilManual button{padding:9px 11px;border-radius:9px;font-size:10px;background:#27345f;color:#eaf0ff}.export-actions .primary,#hasilManual button.primary{background:linear-gradient(100deg,#8548f7,#456fff);color:white}.share-button{background:#167e69!important;color:white!important}footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #9eafff20;padding:20px clamp(18px,4vw,58px);color:#7f8dbb;font-size:10px}.footer-brand{font-weight:900;letter-spacing:1px;color:#c5b4ff}.footer-brand span{color:#fff}
+@media(max-width:850px){.wrap{padding:25px 18px 45px}.hero{padding:30px;grid-template-columns:1fr .85fr}.hero h1{font-size:43px}.manual-layout{grid-template-columns:1fr}.scan-layout{grid-template-columns:1fr}.hero-art{transform:scale(.88)}}
+@media(max-width:600px){.topbar{height:60px}.topbar-right{font-size:0}.topbar-right .live-dot{font-size:initial}.wrap{padding:16px 12px 35px}.hero{display:block;padding:25px 20px;margin-bottom:30px;border-radius:20px}.hero h1{font-size:40px}.hero p{font-size:12px}.hero-art{height:220px;margin-top:15px;transform:scale(.88)}.workspace-head{display:block}.workspace-head h2{font-size:22px}.workspace-note{margin-top:12px}.nav-menu{gap:8px}.nav-btn{padding:12px 10px;gap:8px}.tab-icon{width:32px;height:32px}.nav-btn b{font-size:11px}.nav-btn small{font-size:9px}.stats{gap:8px}.stat{padding:14px}.stat h3{font-size:19px}.stat-foot{font-size:8px}.card{padding:17px 14px;border-radius:16px}.card-heading h2{font-size:17px}.field-grid{grid-template-columns:1fr}.upload-inline{align-items:flex-start;flex-direction:column}.file-button{width:100%}.ocr-bottom{grid-template-columns:1fr}.export-actions{align-items:flex-start;flex-direction:column}.export-actions>div{width:100%}.export-actions button{flex:1}footer{gap:8px;flex-direction:column;text-align:center}.product-head{font-size:8px}.product{grid-template-columns:minmax(0,1fr) 105px}.table-container{margin:0 -2px}.result-heading{align-items:flex-start}.result-heading .add-product{white-space:nowrap}}
+</style><body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TwidyBill">
+      <span class="brand-mark">T</span><span>Twidy<span class="brand-accent">Bill</span></span>
+      <small>SUITE</small>
+    </a>
+    <div class="topbar-right"><span class="live-dot"></span><span>Smart billing workspace</span><button onclick="toggleDark()" class="theme-toggle" aria-label="Toggle theme">◐</button></div>
+  </header>
 
-.nav-menu { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; z-index: 10; position: relative; }
-.nav-btn { background: #e5e7eb; color: #374151; padding: 12px 24px; border-radius: 12px; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s; font-size: 14px; }
-.nav-btn.active { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-
-.tab-content { display: none; }
-.tab-content.active { display: block; }
-
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat{background:var(--card);padding:15px;border-radius:16px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.05)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-input, select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box;font-size:13px;background:inherit;color:inherit;}
-.product{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:10px}
-button{padding:12px 16px;border:0;border-radius:12px;cursor:pointer;font-weight:600}
-.primary{background:var(--accent);color:#fff}
-.total{padding:18px;border-radius:16px;background:rgba(150,100,50,.08);margin-top:15px}
-.big{font-size:42px;font-weight:bold;color:var(--accent)}
-.paygrid{display:grid;grid-template-columns:30% 70%;gap:20px}
-.qris{max-width:400px;width:100%}
-.privacy{margin-top:10px;padding:12px;background:rgba(150,100,50,.05);border-radius:12px;font-size:13px}
-.watermark{text-align:center;font-size:12px;opacity:.7;margin-top:12px}
-.compact-item{padding:10px 0;border-bottom:1px dashed #ccc}
-footer{text-align:center;padding:25px;color:#888}
-
-.drop-zone { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 25px; text-align: center; background: inherit; cursor: pointer; transition: all 0.2s; margin-top: 10px; }
-.drop-zone:hover { border-color: var(--accent); opacity: 0.9; }
-.preview-container { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
-.preview-item { position: relative; display: inline-block; }
-.preview-item img { width: 70px; height: 70px; object-fit: cover; border-radius: 6px; border: 1px solid #ccc; }
-.preview-item .pdf-badge { width: 70px; height: 70px; background: #fee2e2; color: #b91c1c; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; border-radius: 6px; border: 1px solid #fca5a5; }
-.remove-btn { position: absolute; top: -6px; right: -6px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 11px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-
-.table-container { overflow-x: auto; border: 1px solid #ccc; border-radius: 8px; margin-top: 10px; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; background: inherit; }
-th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #ccc; vertical-align: middle; }
-th { background: rgba(150,100,50,.1); font-weight: 600; }
-th.text-right, td.text-right { text-align: right; }
-th.text-center, td.text-center { text-align: center; }
-.table-input { width: 100%; padding: 6px 8px; font-size: 12px; border: 1px solid #ccc; border-radius: 4px; background: inherit; color: inherit; }
-.table-input.qty { width: 45px; text-align: center; }
-.table-input.price { width: 100px; text-align: right; }
-.text-accent { color: var(--accent); font-weight: 600; }
-.unit-price { font-size: 11px; opacity: 0.8; margin-top: 2px; }
-.delete-row { background: none; border: none; color: #ef4444; font-size: 18px; font-weight: bold; cursor: pointer; }
-
-.summary-box { background: rgba(150,100,50,.06); border: 1px solid rgba(150,100,50,.2); border-radius: 12px; padding: 15px; margin-top: 15px; }
-
-#capture, #captureOCR {
-  width: 420px;
-  margin: auto;
-}
-@media(max-width:800px){.grid,.stats,.paygrid{grid-template-columns:1fr}}
-
-/* ===== TWIDYTOOLS VISUAL REDESIGN — UI ONLY ===== */
-:root{color-scheme:dark}
-body{
-  --bg:#080d29;--card:rgba(17,27,72,.76);--text:#f5f7ff;--accent:#9b70ff;
-  margin:0;min-height:100vh;color:var(--text);
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  background:
-    radial-gradient(ellipse at 78% 12%,rgba(55,87,220,.34),transparent 34%),
-    radial-gradient(ellipse at 12% 55%,rgba(104,47,220,.22),transparent 38%),
-    linear-gradient(135deg,#070b22 0%,#101747 55%,#0a1030 100%);
-  background-attachment:fixed;transition:background .25s,color .25s
-}
-body.dark{--bg:#06091b;--card:rgba(12,19,52,.86);--text:#f7f8ff;--accent:#a78bfa}
-*{box-sizing:border-box}
-.wrap{max-width:1240px;width:100%;padding:28px 24px 18px;margin:0 auto}
-.card,.stat{
-  color:var(--text);background:linear-gradient(145deg,rgba(24,37,91,.78),rgba(13,20,58,.82));
-  border:1px solid rgba(139,157,255,.18);border-radius:22px;
-  box-shadow:0 18px 48px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
-}
-.hero{position:relative;overflow:hidden;text-align:left;padding:30px 34px;margin-bottom:18px}
-.hero:before{content:"";position:absolute;width:340px;height:260px;right:-80px;top:-130px;background:radial-gradient(circle,rgba(95,91,255,.35),transparent 68%);pointer-events:none}
-.hero:after{content:"TWIDY TOOLS  /  DIGITAL ECOSYSTEM";display:block;margin-top:18px;color:#aebaff;font-size:10px;font-weight:800;letter-spacing:2px}
-.hero h1{position:relative;margin:0 0 8px;font-size:clamp(30px,4vw,46px);font-weight:850;letter-spacing:-1.8px}
-.hero h1{background:linear-gradient(100deg,#fff 20%,#c6b5ff 62%,#63b9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{position:relative;margin:0;color:#c4ccef;font-size:15px;line-height:1.65}
-.hero p b{font-weight:500}
-.nav-menu{justify-content:flex-start;gap:10px;margin:0 0 20px;padding:7px;border:1px solid rgba(137,155,255,.16);border-radius:17px;background:rgba(9,15,47,.66);backdrop-filter:blur(14px)}
-.nav-btn{border:1px solid transparent;background:transparent;color:#c8d0f2;padding:12px 19px;border-radius:12px;font-size:13px;transition:.2s}
-.nav-btn:hover{background:rgba(126,103,255,.13);color:#fff;border-color:rgba(156,132,255,.25)}
-.nav-btn.active{background:linear-gradient(100deg,#713cff,#456dff);color:#fff;box-shadow:0 7px 22px rgba(91,75,255,.28)}
-.tab-content>.card{padding:26px;margin-bottom:18px}
-h2,h3,h4{color:#f5f6ff;letter-spacing:-.35px}
-h2{font-size:22px;margin:0 0 18px}
-h3{font-size:16px}
-p,label{color:#cbd3f1}
-.stats{gap:14px;margin-bottom:18px}
-.stat{padding:19px 20px;text-align:left;background:linear-gradient(120deg,rgba(38,51,115,.78),rgba(20,28,77,.82))}
-.stat h3{font-size:25px;margin:9px 0 0;color:#bca7ff}
-.grid{gap:13px}
-input,select,.table-input{
-  color:#f7f8ff;background:rgba(7,13,42,.66);border:1px solid rgba(150,166,255,.22);
-  border-radius:11px;outline:none;transition:border-color .2s,box-shadow .2s
-}
-input,select{padding:12px 14px;font-size:13px}
-input::placeholder{color:#8793bf}
-input:focus,select:focus,.table-input:focus{border-color:#8d72ff;box-shadow:0 0 0 3px rgba(132,102,255,.14)}
-input[type=file]{padding:10px}
-button{font-family:inherit;transition:transform .18s,filter .18s,box-shadow .18s}
-button:hover{filter:brightness(1.1);transform:translateY(-1px)}
-button:active{transform:translateY(0)}
-button.primary{background:linear-gradient(105deg,#783cff,#486bff);color:#fff;box-shadow:0 7px 20px rgba(91,72,255,.25)}
-#tab-manual .card h2{margin-bottom:20px}
-#products{display:grid;gap:9px}
-.product{margin:0;grid-template-columns:minmax(0,2fr) minmax(110px,1fr)}
-.product input{min-width:0}
-#tab-manual .card>div[style*="display: flex"]{flex-wrap:wrap}
-.privacy{color:#d1d9ff;background:rgba(54,105,205,.12);border:1px solid rgba(105,161,255,.2);border-radius:13px;padding:14px}
-.drop-zone{background:rgba(8,15,47,.48);border:1.5px dashed rgba(142,151,255,.5);border-radius:16px;padding:30px 18px;color:#d5dcff}
-.drop-zone:hover{border-color:#9c7cff;background:rgba(91,69,200,.12)}
-.preview-item img,.preview-item .pdf-badge{border-radius:10px}
-.table-container{border:1px solid rgba(145,160,255,.2);border-radius:14px;overflow-x:auto}
-table{color:#e9edff;background:transparent}
-th,td{border-bottom:1px solid rgba(145,160,255,.13);padding:11px 10px}
-th{background:rgba(99,111,207,.17);color:#dce2ff}
-.table-input{padding:8px;font-size:12px}
-.summary-box{background:rgba(76,76,185,.12);border:1px solid rgba(143,130,255,.25);border-radius:15px;color:#e2e6ff}
-.summary-box h4{color:#c3b2ff!important}
-.text-accent{color:#bca7ff}
-.total{background:linear-gradient(130deg,rgba(106,70,255,.2),rgba(49,106,255,.14));border:1px solid rgba(151,131,255,.25)}
-.big{color:#c0aaff}
-#hasilManual .card{background:linear-gradient(145deg,#121d50,#10163a);border:1px solid rgba(153,162,255,.25)}
-#hasilManual .card .card{background:rgba(255,255,255,.045)}
-#hasilManual .watermark{color:#b7c0e9}
-footer{color:#8290c2;font-size:12px;padding:24px 10px}
-.delete-row{color:#ff829c}
-@media(max-width:800px){
- .wrap{padding:14px 12px}
- .hero{padding:23px 20px;border-radius:18px}
- .nav-menu{display:grid;grid-template-columns:1fr 1fr}
- .nav-btn{padding:12px 9px;font-size:12px;line-height:1.4}
- .tab-content>.card{padding:18px 15px;border-radius:18px}
- .stats{grid-template-columns:1fr 1fr}
- .stat{padding:14px;font-size:12px}
- .stat h3{font-size:19px}
- .product{grid-template-columns:minmax(0,1fr) 105px}
- .table-container{margin-left:-2px;margin-right:-2px}
- #capture,#captureOCR{max-width:100%;width:420px}
-}
-@media(max-width:430px){
- .stats{grid-template-columns:1fr 1fr}
- .nav-menu{grid-template-columns:1fr}
- .hero h1{font-size:31px}
- .hero p{font-size:13px}
- .product{grid-template-columns:1fr 105px}
-}
-
-</style>
-</head>
-<body>
-<div class="wrap">
-<div class="card hero">
-<h1>TwidyBill Suite</h1>
-<p><b>Smart Bill Generator & Flexible Split Bill</b></p>
-<div style="margin-top: 15px;">
-<button onclick="toggleDark()" class="nav-btn" style="padding: 8px 16px;">🌙 Toggle Dark Mode</button>
-</div>
-</div>
-
-<!-- TOMBOL NAVIGASI MENU -->
-<div class="nav-menu">
-<button class="nav-btn active" onclick="switchTab('manual', this)">✍️ Input Manual</button>
-<button class="nav-btn" onclick="switchTab('auto', this)">✨ Auto Scan AI Vision</button>
-</div>
-
-<!-- TAB 1: MANUAL -->
-<div id="tab-manual" class="tab-content active">
-<div class="stats">
-<div class="stat">💸 Total Sebelum Diskon<br><h3 id="s1">Rp0</h3></div>
-<div class="stat">🏷 Total Pembayaran<br><h3 id="s2">Rp0</h3></div>
-</div>
-
-<div class="card">
-<h2>Generator Tagihan Manual</h2>
-<div class="grid">
-<input id="username" placeholder="Username/Outlet (opsional)">
-<input id="subtotal" type="number" placeholder="Subtotal (Total Sebelum Diskon) - WAJIB">
-<input id="totalBayar" type="number" placeholder="Total Bayar - WAJIB">
-<input id="rekNama" placeholder="Keterangan (opsional)">
-<input id="rekNo" placeholder="Jenis Pembayaran - Cash/QRIS/Transfer dll (opsional)">
-<input id="gopay" placeholder="No Rekening / E-wallet (opsional)">
-</div>
-
-<p style="margin-top:15px;"><b>Upload QRIS (opsional)</b></p>
-<input type="file" id="qrisUpload" accept="image/*">
-
-<div class="privacy">
-🔒 <b>Privasi Terjaga</b><br>
-TwidyBill tidak menyimpan data rekening atau QRIS pengguna.
-</div>
-
-<h3>Produk / Item</h3>
-<div id="products"></div>
-<div style="margin-top: 15px; display: flex; gap: 10px;">
-<button onclick="addProduct()">+ Tambah Produk</button>
-<button class="primary" onclick="generateManual()">Generate Tagihan</button>
-</div>
-</div>
-
-<div id="hasilManual"></div>
-</div>
-
-<!-- TAB 2: AUTO OCR -->
-<div id="tab-auto" class="tab-content">
-<div class="card">
-<h2>Auto Scan PDF / Screenshot Nota (AI Vision)</h2>
-<p style="font-size: 13px; opacity: 0.8; margin-bottom: 15px;">Upload file PDF GoFood/ShopeeFood atau screenshot nota. AI akan mendeteksi daftar item otomatis!</p>
-
-<div class="form-group">
-    <label><b>Upload / Paste (Ctrl+V) File / Screenshot:</b></label>
-    <div id="dropZone" class="drop-zone" onclick="document.getElementById('fileInput').click()">
-        <p><span><b>Klik untuk pilih file</b></span> atau drag & drop ke sini</p>
-        <input type="file" id="fileInput" accept="image/*,application/pdf" multiple style="display:none">
-    </div>
-    <div id="previewContainer" class="preview-container"></div>
-</div>
-
-<div class="grid" style="margin-top: 15px;">
-    <div>
-        <label><b>Target Total Dibayar di Nota:</b> (Rp)</label>
-        <input type="number" id="targetTotal" class="form-control" value="0" oninput="updateOCRUI()" style="margin-top: 5px;">
-    </div>
-    <div style="display: flex; align-items: flex-end;">
-        <button onclick="processFilesAI()" id="processBtn" class="primary" style="width:100%;">Proses dengan AI Vision</button>
-    </div>
-</div>
-
-<div style="margin-top: 15px;">
-    <label><b>Catatan / Keterangan (Opsional):</b></label>
-    <input type="text" id="globalNote" placeholder="Cth: Transfer ke BCA 1234567890" style="margin-top: 5px;">
-</div>
-<p id="statusText" style="font-size: 12px; text-align: center; margin-top: 10px; font-weight: 500;"></p>
-</div>
-
-<div class="card">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-    <h3>Daftar Produk Terdeteksi</h3>
-    <button onclick="addOCRRow()" class="primary" style="padding: 8px 14px; font-size: 13px;">+ Tambah Manual</button>
-</div>
-<div class="table-container">
-    <table>
-        <thead>
-            <tr>
-                <th style="width: 45px;" class="text-center">Jml</th>
-                <th>Nama Produk & Catatan</th>
-                <th>Pemesan</th>
-                <th class="text-right">Bruto (Asli)</th>
-                <th class="text-right">Tagihan Netto</th>
-                <th class="text-center">Aksi</th>
-            </tr>
-        </thead>
-        <tbody id="ocrTableBody">
-            <tr><td colspan="6" class="text-center" style="opacity: 0.6; padding: 25px;">Belum ada data. Silakan proses dokumen dulu.</td></tr>
-        </tbody>
-    </table>
-</div>
-
-<!-- KOTAK RINGKASAN TOTAL PER PEMESAN -->
-<div class="summary-box">
-    <h4 style="margin: 0 0 8px 0; font-size: 14px; color: var(--accent);">👤 Rekap Total Netto Per Pemesan:</h4>
-    <div id="perUserSummary" style="font-size: 13px; opacity: 0.9;">Belum ada data pemesan.</div>
-</div>
-
-<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid #ccc; flex-wrap: wrap; gap: 15px;">
-    <div style="font-size: 13px;">
-        Total Harga Bruto: <span id="ocrSumOriginal" style="font-weight:bold;">Rp0</span> | 
-        Total Netto: <span id="ocrSumNet" class="text-accent" style="font-weight:bold;">Rp0</span>
-    </div>
-    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <button onclick="copyOCRSummary()" style="background:#374151; color:#fff;">📋 Copy Teks</button>
-        <button onclick="exportOCRImage()" class="primary">📸 Download Gambar</button>
-        <button onclick="shareOCRImage()" style="background:#25d366; color:#fff;">📤 Share Gambar</button>
-    </div>
-</div>
-</div>
-
-<!-- KOTAK RAHASIA UNTUK EXPORT STRUK PORTRAIT -->
-<div id="exportCardOCR" style="padding: 25px; background: #ffffff; color: #333; width: 420px; position: absolute; top: -9999px; left: -9999px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
-    <div style="text-align: center; border-bottom: 2px dashed #e5e7eb; padding-bottom: 15px; margin-bottom: 15px;">
-        <h2 style="font-size: 18px; font-weight: bold; color: #1f2937; margin-bottom: 4px;">☕ RINCIAN TAGIHAN NETTO</h2>
-        <p style="font-size: 12px; color: #6b7280;">Dihitung proporsional dari struk online</p>
-    </div>
-    <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-        <thead>
-            <tr style="background: #f8fafc; color: #475569;">
-                <th style="border-bottom: 2px solid #e2e8f0; padding: 8px; text-align: center; width: 35px;">Jml</th>
-                <th style="border-bottom: 2px solid #e2e8f0; padding: 8px; text-align: left;">Menu, Catatan & Pemesan</th>
-                <th style="border-bottom: 2px solid #e2e8f0; padding: 8px; text-align: right;">Netto</th>
-            </tr>
-        </thead>
-        <tbody id="exportOCRTableBody"></tbody>
-    </table>
-    
-    <div id="exportUserSummaryBox" style="margin-top: 15px; padding: 10px; background: #f8fafc; border-radius: 8px; font-size: 12px;">
-        <div style="font-weight: bold; margin-bottom: 4px; color: #1f2937;">Rekap Per Pemesan:</div>
-        <div id="exportPerUserSummary"></div>
-    </div>
-
-    <div style="margin-top: 15px; border-top: 2px dashed #e5e7eb; padding-top: 12px;">
-        <div style="display: flex; justify-content: space-between; font-size: 13px; color: #64748b; margin-bottom: 6px;">
-            <span>Total Harga Bruto:</span>
-            <span id="exportSumOriginal" style="font-weight: 600;">Rp0</span>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>✦</span> TWIDY TOOLS & ECOSYSTEM</div>
+        <h1>Split bills.<br><span>Keep it simple.</span></h1>
+        <p>Kelola tagihan bersama dengan lebih mudah. Buat rincian manual atau biarkan AI membaca nota untukmu.</p>
+        <div class="hero-pills"><span>✦ Smart calculation</span><span>✧ AI Vision</span><span>↗ Easy sharing</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="receipt-card">
+          <div class="receipt-top"><span class="receipt-logo">T</span><span>PAYMENT SUMMARY</span><i>•••</i></div>
+          <div class="receipt-label">Total pembayaran</div><div class="receipt-total">Rp 248.500</div>
+          <div class="receipt-line"><span>Subtotal item</span><b>Rp 285.000</b></div>
+          <div class="receipt-line"><span>Diskon & promo</span><b class="discount">− Rp 36.500</b></div>
+          <div class="receipt-divider"></div>
+          <div class="receipt-users"><span class="avatar a1">A</span><span class="avatar a2">B</span><span class="avatar a3">C</span><span class="receipt-more">+2 pemesan</span></div>
+          <div class="receipt-foot"><span>✓</span> Split bill calculated</div>
         </div>
-        <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: bold; color: var(--accent);">
-            <span>Total Pembayaran Netto:</span>
-            <span id="exportSumNet">Rp0</span>
-        </div>
+        <div class="float-chip chip-ai">✦ AI Vision</div><div class="float-chip chip-split">↗ Split complete</div>
+      </div>
+      <div class="hero-glow"></div>
+    </section>
+
+    <section class="workspace-head">
+      <div><div class="section-kicker">WORKSPACE</div><h2>Mulai buat tagihan</h2><p>Pilih cara yang paling nyaman untukmu.</p></div>
+      <div class="workspace-note"><span class="live-dot"></span> Data diproses langsung di browser</div>
+    </section>
+
+    <nav class="nav-menu" aria-label="Pilih metode">
+      <button class="nav-btn active" onclick="switchTab('manual', this)"><span class="tab-icon">✎</span><span><b>Input Manual</b><small>Susun tagihan sendiri</small></span><span class="tab-arrow">↗</span></button>
+      <button class="nav-btn" onclick="switchTab('auto', this)"><span class="tab-icon">✧</span><span><b>Auto Scan AI</b><small>Ekstrak nota otomatis</small></span><span class="tab-arrow">↗</span></button>
+    </nav>
+
+    <div id="tab-manual" class="tab-content active">
+      <div class="stats">
+        <div class="stat"><div class="stat-top"><span class="stat-icon">▤</span><span>RINGKASAN</span></div><div class="stat-label">Total sebelum diskon</div><h3 id="s1">Rp0</h3><div class="stat-foot">Akumulasi harga seluruh item</div></div>
+        <div class="stat stat-highlight"><div class="stat-top"><span class="stat-icon">↗</span><span>PEMBAYARAN</span></div><div class="stat-label">Total pembayaran</div><h3 id="s2">Rp0</h3><div class="stat-foot">Total akhir setelah diskon</div></div>
+      </div>
+
+      <div class="manual-layout">
+        <section class="card form-card">
+          <div class="card-heading"><div><span class="step-label">01 / DETAIL TAGIHAN</span><h2>Informasi pembayaran</h2><p>Masukkan informasi transaksi dan tujuan pembayaran.</p></div><span class="heading-icon">▣</span></div>
+          <div class="field-grid">
+            <label class="field"><span>Username / Outlet <em>Opsional</em></span><input id="username" placeholder="Contoh: twidy.outlet"></label>
+            <label class="field"><span>Keterangan <em>Opsional</em></span><input id="rekNama" placeholder="Contoh: Makan siang bersama"></label>
+            <label class="field"><span>Subtotal <em>Wajib</em></span><div class="input-prefix"><b>Rp</b><input id="subtotal" type="number" placeholder="0"></div></label>
+            <label class="field"><span>Total bayar <em>Wajib</em></span><div class="input-prefix"><b>Rp</b><input id="totalBayar" type="number" placeholder="0"></div></label>
+            <label class="field"><span>Jenis pembayaran <em>Opsional</em></span><input id="rekNo" placeholder="Cash / QRIS / Transfer"></label>
+            <label class="field"><span>No. rekening / E-wallet <em>Opsional</em></span><input id="gopay" placeholder="Masukkan nomor tujuan"></label>
+          </div>
+          <div class="upload-inline"><div><b>QRIS pembayaran</b><small>Tambahkan gambar QRIS agar tampil di tagihan.</small></div><label class="file-button" for="qrisUpload">＋ Pilih gambar</label><input type="file" id="qrisUpload" accept="image/*" class="visually-hidden"></div>
+          <div class="privacy"><span>♧</span><div><b>Privasi tetap terjaga</b><small>Data rekening dan QRIS tidak disimpan oleh TwidyBill.</small></div></div>
+        </section>
+
+        <section class="card products-card">
+          <div class="card-heading"><div><span class="step-label">02 / DAFTAR ITEM</span><h2>Produk atau pesanan</h2><p>Tambahkan item yang masuk ke dalam tagihan.</p></div><span class="heading-icon">▤</span></div>
+          <div class="product-head"><span>Nama produk</span><span>Harga (Rp)</span></div>
+          <div id="products"></div>
+          <button class="add-product" onclick="addProduct()">＋ Tambah produk</button>
+          <div class="product-tip"><span>✦</span> Diskon akan dibagikan secara proporsional berdasarkan harga setiap item.</div>
+          <button class="generate-button primary" onclick="generateManual()"><span>Generate tagihan</span><b>→</b></button>
+        </section>
+      </div>
+      <div id="hasilManual"></div>
     </div>
-    <div id="exportNoteContainer" style="margin-top: 15px; padding: 10px 12px; background: rgba(150,100,50,.08); border: 1px solid rgba(150,100,50,.2); border-radius: 6px; font-size: 12px; color: var(--accent); display: none;"></div>
-    <div class="watermark" style="margin-top: 15px;">
-        ☕ Generated by TwidyBill Suite<br>
-        Made with ☕ by twidytools.my.id
-    </div>
-</div>
 
-</div>
-
-<footer>Made with ☕ by Twidy Shop</footer>
-</div>
-
-<script>
-// ==== FUNGSI DASAR ====
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-function switchTab(tabId, btnElement) {
-    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-    document.getElementById('tab-' + tabId).classList.add('active');
-    btnElement.classList.add('active');
-}
-
-function toggleDark(){
-    document.body.classList.toggle('dark');
-}
-
-function rp(n){ 
-    return 'Rp' + Math.round(n).toLocaleString('id-ID'); 
-}
-
-// ==== JAVASCRIPT TAB 1 (MANUAL) ====
-let qrisData = '';
-const qrisUpload = document.getElementById('qrisUpload');
-if(qrisUpload) {
-    qrisUpload.onchange = e => {
-        let f = e.target.files[0];
-        if(!f) return;
-        let r = new FileReader();
-        r.onload = x => qrisData = x.target.result;
-        r.readAsDataURL(f);
-    };
-}
-
-function addProduct(){
-    let d = document.createElement('div');
-    d.className = 'product';
-    d.innerHTML = '<input class="nama" placeholder="NAMA PRODUK"><input class="harga" type="number" placeholder="HARGA">';
-    document.getElementById('products').appendChild(d);
-}
-for(let i=0; i<4; i++) addProduct();
-
-function generateManual(){
-    let subtotal = +document.getElementById('subtotal').value; 
-    let total = +document.getElementById('totalBayar').value;
-    if(!subtotal || !total) return alert('Isi subtotal dan total bayar terlebih dahulu!');
-    
-    let factor = total / subtotal;
-    let rows = '';
-    let wa = "☕ TwidyBill\n\n";
-    
-    document.querySelectorAll('#tab-manual .product').forEach(r => {
-        let n = r.querySelector('.nama').value;
-        let h = +r.querySelector('.harga').value;
-        if(n && h){
-            let netto = Math.round(h * factor);
-            wa += n + " : " + rp(netto) + "\n";
-            rows += '<div class="compact-item"><b>'+n+'</b><br>'+rp(h)+' → <b>'+rp(netto)+'</b></div>';
-        }
-    });
-    
-    document.getElementById('s1').textContent = rp(subtotal); 
-    document.getElementById('s2').textContent = rp(total);
-    window.waText = wa + "\nSubtotal: " + rp(subtotal) + "\nTotal Bayar: " + rp(total);
-
-    document.getElementById('hasilManual').innerHTML = `
-        <div class="card" id="capture">
-            <h1 style="text-align:center">☕ RINCIAN TAGIHAN</h1>
-            <p style="text-align:center">👤 ${document.getElementById('username').value||'Username'} | 📅 ${new Date().toLocaleDateString('id-ID')}</p>
-            ${rows}
-            <div class="total">
-                <div>Subtotal: ${rp(subtotal)}</div>
-                <div class="big">${rp(total)}</div>
-                <div>TOTAL BAYAR</div>
-            </div>
-            <div class="card" style="margin-top:15px;">
-                <h3 align="center">PEMBAYARAN TAGIHAN</h3>
-                <div class="paygrid">
-                    <div>
-                        <p><b>${document.getElementById('rekNama').value||'-'}</b></p>
-                        <p>Jenis Pembayaran: ${document.getElementById('rekNo').value||'-'}</p>
-                        <p>No Rek / E-wallet: ${document.getElementById('gopay').value||'-'}</p>
-                    </div>
-                    <div align="center">
-                        ${qrisData ? '<img src="'+qrisData+'" class="qris">' : ''}
-                    </div>
-                </div>
-            </div>
-            <div class="watermark">☕ Generated by TwidyBill<br>Made with ☕ by Twidy Shop</div>
+    <div id="tab-auto" class="tab-content">
+      <section class="card scan-card">
+        <div class="card-heading"><div><span class="step-label">01 / AI DOCUMENT SCANNER</span><h2>Upload nota atau struk</h2><p>AI akan membaca produk, jumlah, pemesan, dan harga dari dokumenmu.</p></div><span class="heading-icon ai-icon">✧</span></div>
+        <div class="scan-layout">
+          <div><div id="dropZone" class="drop-zone" onclick="document.getElementById('fileInput').click()"><div class="upload-illustration"><span>↑</span><i>✧</i></div><b>Drag & drop file di sini</b><p>atau <u>pilih file dari perangkat</u></p><small>PDF, JPG, PNG · Bisa paste screenshot dengan Ctrl + V</small><input type="file" id="fileInput" accept="image/*,application/pdf" multiple style="display:none"></div><div id="previewContainer" class="preview-container"></div></div>
+          <div class="scan-settings"><div class="settings-icon">✧</div><h3>Pengaturan scan</h3><label class="field"><span>Target total dibayar di nota</span><div class="input-prefix"><b>Rp</b><input type="number" id="targetTotal" value="0" oninput="updateOCRUI()" placeholder="0"></div></label><label class="field"><span>Catatan / keterangan <em>Opsional</em></span><input type="text" id="globalNote" placeholder="Contoh: Transfer ke BCA"></label><button onclick="processFilesAI()" id="processBtn" class="primary scan-button">✧ Proses dengan AI Vision <b>→</b></button><p id="statusText" class="status-text"></p><small class="secure-note">◇ Dokumen diproses untuk ekstraksi item.</small></div>
         </div>
-        <div style="text-align:center; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:15px;">
-            <button class="primary" onclick="downloadManualPNG()">📸 Export PNG</button>
-            <button onclick="copyManualWA()" style="background:#374151; color:#fff;">📋 Copy Clipboard</button>
-            <button onclick="shareManualWA()" style="background:#25d366; color:#fff;">📤 Share WhatsApp</button>
-        </div>`;
-}
+      </section>
 
-function downloadManualPNG(){
-    const captureEl = document.getElementById('capture');
-    if(!captureEl) return;
-    html2canvas(captureEl, {scale:4, useCORS:true}).then(c => {
-        let a = document.createElement('a');
-        a.href = c.toDataURL();
-        a.download = 'twidybill-manual.png';
-        a.click();
-    });
-}
-function copyManualWA(){
-    navigator.clipboard.writeText(window.waText || '');
-    alert('Hasil disalin ke clipboard');
-}
-function shareManualWA(){
-    window.open('https://wa.me/?text=' + encodeURIComponent(window.waText || ''), '_blank');
-}
-
-
-// ==== JAVASCRIPT TAB 2 (AUTO OCR) ====
-let ocrItems = [];
-let selectedFiles = [];
-
-const fileInput = document.getElementById('fileInput');
-fileInput.addEventListener('change', function(e) {
-    if (e.target.files && e.target.files.length > 0) {
-        handleOCRFiles(Array.from(e.target.files));
-    }
-});
-
-window.addEventListener('paste', (e) => {
-    if(!document.getElementById('tab-auto').classList.contains('active')) return;
-    const clipboardItems = e.clipboardData.items;
-    let pastedFiles = [];
-    for (let i = 0; i < clipboardItems.length; i++) {
-        if (clipboardItems[i].type.indexOf('image') !== -1) {
-            const blob = clipboardItems[i].getAsFile();
-            if (blob) pastedFiles.push(blob);
-        }
-    }
-    if (pastedFiles.length > 0) handleOCRFiles(pastedFiles);
-});
-
-async function handleOCRFiles(files) {
-    for (let file of files) {
-        if (file.type === 'application/pdf') {
-            await convertPdfToImages(file);
-        } else if (file.type.startsWith('image/')) {
-            const b64 = await fileToBase64(file);
-            selectedFiles.push({ type: 'image', data: b64, mimeType: 'image/jpeg', name: file.name });
-        }
-    }
-    renderOCRPreviews();
-}
-
-async function convertPdfToImages(file) {
-    const arrayBuffer = await file.arrayAsBuffer ? await file.arrayAsBuffer() : await new Response(file).arrayBuffer();
-    const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
-    const pdfDoc = await loadingTask.promise;
-
-    for (let i = 1; i <= pdfDoc.numPages; i++) {
-        const page = await pdfDoc.getPage(i);
-        const viewport = page.getViewport({ scale: 1.2 }); 
-        const canvas = document.createElement('canvas');
-        const context = canvas.getContext('2d');
-        canvas.height = viewport.height;
-        canvas.width = viewport.width;
-        await page.render({ canvasContext: context, viewport: viewport }).promise;
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-        selectedFiles.push({ type: 'image', data: dataUrl.split(',')[1], mimeType: 'image/jpeg', name: `${file.name} (Hal ${i})` });
-    }
-}
-
-async function fileToBase64(file) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = (event) => {
-            const img = new Image();
-            img.onload = () => {
-                const canvas = document.createElement('canvas');
-                // Optimal untuk Screenshot Nota: Max width 1000px & JPEG 0.7 (ringan + super tajam untuk OCR)
-                const MAX_WIDTH = 1000; 
-                let width = img.width;
-                let height = img.height;
-
-                if (width > MAX_WIDTH) {
-                    height = Math.round((height * MAX_WIDTH) / width);
-                    width = MAX_WIDTH;
-                }
-                
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, width, height);
-                resolve(canvas.toDataURL('image/jpeg', 0.7).split(',')[1]);
-            };
-            img.onerror = error => reject(error);
-            img.src = event.target.result;
-        };
-        reader.onerror = error => reject(error);
-    });
-}
-
-function renderOCRPreviews() {
-    const container = document.getElementById('previewContainer');
-    container.innerHTML = '';
-    selectedFiles.forEach((fileObj, idx) => {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'preview-item';
-        
-        if (fileObj.mimeType === 'application/pdf' || fileObj.name.includes('Hal')) {
-            wrapper.innerHTML = '<div class="pdf-badge">PDF</div>';
-        } else {
-            wrapper.innerHTML = '<img src="data:' + fileObj.mimeType + ';base64,' + fileObj.data + '">';
-        }
-        
-        const removeBtn = document.createElement('button');
-        removeBtn.innerHTML = '&times;';
-        removeBtn.className = 'remove-btn';
-        removeBtn.onclick = function(evt) {
-            evt.stopPropagation();
-            selectedFiles.splice(idx, 1);
-            renderOCRPreviews();
-        };
-        wrapper.appendChild(removeBtn);
-        container.appendChild(wrapper);
-    });
-}
-
-async function processFilesAI() {
-    if (selectedFiles.length === 0) return alert('Pilih atau upload screenshot nota terlebih dahulu!');
-
-    const statusText = document.getElementById('statusText');
-    const btn = document.getElementById('processBtn');
-    statusText.innerText = "Menganalisis screenshot dengan AI Vision...";
-    btn.disabled = true;
-
-    try {
-        let imageParts = selectedFiles.map(f => ({
-            inlineData: { data: f.data, mimeType: f.mimeType }
-        }));
-
-        const promptText = `Ekstrak daftar produk makanan/minuman yang dipesan dari dokumen bukti pembayaran ini.
-PENTING:
-1. Jika ada dua harga pada produk (harga normal/coret dan harga diskon aktif), AMBIL HANYA harga utama yang aktif/berwarna tebal (misal tertulis Rp20.400, abaikan harga coret Rp25.500 di bawahnya).
-2. Ekstrak juga catatan/keterangan tambahan jika ada di bawah nama menu (misal: "Catatan Tambahan: sambal pisah"). Jika tidak ada, kosongkan string-nya ("").
-3. Tentukan jumlah (qty), nama menu, nama pemesan (user), dan total harga aktif per item (price, misal qty 1 = 20400, qty 4 = 81600).
-4. Jika ada informasi "Total pembayaran" atau subtotal di bagian bawah, ekstrak sebagai 'detected_total'.
-
-Berikan output HANYA JSON valid dengan struktur:
-{
-  "detected_total": 82100,
-  "items": [
-    {
-      "name": "Nasi Ayam Geprek Sambal Bawang",
-      "note": "Catatan Tambahan: sambal pisah",
-      "qty": 1,
-      "user": "arevan.pn",
-      "price": 20400
-    }
-  ]
-}`;
-
-        // Mengirim request dengan mode responseMimeType JSON agar respon AI instan tanpa delay
-        const payload = {
-            contents: [{ parts: [...imageParts, { text: promptText }] }],
-            generationConfig: {
-                responseMimeType: "application/json"
-            }
-        };
-
-        const response = await fetch(`/api/gemini`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP Error: ${response.status} (Gagal menghubungi API Vercel)`);
-        }
-
-        const data = await response.json();
-        if (!data.candidates || !data.candidates[0].content) {
-            throw new Error("Gagal mendapatkan respons dari AI.");
-        }
-
-        let rawText = data.candidates[0].content.parts[0].text;
-        rawText = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
-        const parsedData = JSON.parse(rawText);
-        
-        if (parsedData.detected_total > 0) document.getElementById('targetTotal').value = parsedData.detected_total;
-
-        if (parsedData.items) {
-            ocrItems = parsedData.items.map(it => ({
-                name: it.name || 'Menu',
-                note: it.note || '',
-                qty: parseInt(it.qty) || 1,
-                user: it.user || 'Umum',
-                price: parseFloat(it.price) || 0
-            }));
-        }
-
-        updateOCRUI();
-        statusText.innerText = "Berhasil memproses dokumen!";
-        btn.disabled = false;
-    } catch (err) {
-        console.error(err);
-        statusText.innerText = "Terjadi kesalahan.";
-        btn.disabled = false;
-        alert("Gagal memproses dokumen: " + err.message);
-    }
-}
-
-function updateOCRUI() {
-    const tbody = document.getElementById('ocrTableBody');
-    tbody.innerHTML = '';
-    
-    const targetTotal = parseFloat(document.getElementById('targetTotal').value) || 0;
-    const totalOrig = ocrItems.reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0);
-    let totalNet = 0;
-
-    let userTotals = {};
-
-    if (ocrItems.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="text-center" style="opacity: 0.6; padding: 25px;">Belum ada item terdeteksi.</td></tr>`;
-        document.getElementById('ocrSumOriginal').innerText = 'Rp0';
-        document.getElementById('ocrSumNet').innerText = 'Rp0';
-        document.getElementById('perUserSummary').innerText = 'Belum ada data pemesan.';
-        return;
-    }
-
-    ocrItems.forEach((item, index) => {
-        const price = parseFloat(item.price) || 0;
-        const qty = parseInt(item.qty) || 1;
-        const net = totalOrig > 0 ? (targetTotal / totalOrig) * price : 0;
-        totalNet += net;
-
-        const userName = item.user || 'Umum';
-        if (!userTotals[userName]) userTotals[userName] = 0;
-        userTotals[userName] += net;
-
-        let netHtml = `Rp${net.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        if (qty > 1) {
-            netHtml += `<div class="unit-price">(@Rp${(net/qty).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})</div>`;
-        }
-
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td class="text-center"><input type="number" min="1" value="${qty}" onchange="updateOCRItem(${index}, 'qty', this.value)" class="table-input qty"></td>
-            <td>
-                <input type="text" value="${item.name}" onchange="updateOCRItem(${index}, 'name', this.value)" class="table-input" style="margin-bottom: 4px;">
-                <input type="text" value="${item.note || ''}" placeholder="Catatan opsional" onchange="updateOCRItem(${index}, 'note', this.value)" class="table-input" style="font-size: 11px; opacity: 0.8;">
-            </td>
-            <td><input type="text" value="${userName}" onchange="updateOCRItem(${index}, 'user', this.value)" class="table-input"></td>
-            <td class="text-right"><input type="number" value="${price}" onchange="updateOCRItem(${index}, 'price', this.value)" class="table-input price"></td>
-            <td class="text-right text-accent">${netHtml}</td>
-            <td class="text-center"><button onclick="deleteOCRItem(${index})" class="delete-row">&times;</button></td>
-        `;
-        tbody.appendChild(tr);
-    });
-
-    let userSummaryHtml = '';
-    let exportUserSummaryHtml = '';
-    for (let u in userTotals) {
-        let uNet = userTotals[u];
-        userSummaryHtml += `• <b>${u}</b>: Rp${uNet.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}<br>`;
-        exportUserSummaryHtml += `<div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span>👤 ${u}:</span><span style="font-weight: 600; color: var(--accent);">Rp${uNet.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></div>`;
-    }
-    document.getElementById('perUserSummary').innerHTML = userSummaryHtml;
-    document.getElementById('exportPerUserSummary').innerHTML = exportUserSummaryHtml;
-
-    document.getElementById('ocrSumOriginal').innerText = 'Rp' + totalOrig.toLocaleString('id-ID');
-    document.getElementById('ocrSumNet').innerText = 'Rp' + totalNet.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function updateOCRItem(index, field, value) {
-    if (field === 'price') ocrItems[index][field] = parseFloat(value) || 0;
-    else if (field === 'qty') ocrItems[index][field] = parseInt(value) || 1;
-    else ocrItems[index][field] = value;
-    updateOCRUI();
-}
-
-function deleteOCRItem(index) {
-    ocrItems.splice(index, 1);
-    updateOCRUI();
-}
-
-function addOCRRow() {
-    ocrItems.push({ name: "Menu Baru", note: "", qty: 1, user: "Pemesan", price: 25000 });
-    updateOCRUI();
-}
-
-function copyOCRSummary() {
-    const targetTotal = parseFloat(document.getElementById('targetTotal').value) || 0;
-    const totalOrig = ocrItems.reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0);
-    const globalNote = document.getElementById('globalNote').value.trim();
-    
-    let text = "☕ *Rincian Tagihan Netto*\n\n";
-    ocrItems.forEach(item => {
-        const price = parseFloat(item.price) || 0;
-        const qty = parseInt(item.qty) || 1;
-        const net = totalOrig > 0 ? (targetTotal / totalOrig) * price : 0;
-        text += `• ${qty}x ${item.name} (${item.user})`;
-        if(item.note) text += `\n  _${item.note}_`;
-        text += `\n  Netto: Rp${net.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        if (qty > 1) text += ` (@Rp${(net/qty).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})`;
-        text += "\n\n";
-    });
-    text += "Total Akhir: Rp" + targetTotal.toLocaleString('id-ID');
-    if (globalNote) text += "\n\n💡 *Catatan:* " + globalNote;
-
-    navigator.clipboard.writeText(text).then(() => alert('Berhasil menyalin ringkasan ke clipboard!'));
-}
-
-function exportOCRImage() {
-    const targetTotal = parseFloat(document.getElementById('targetTotal').value) || 0;
-    const totalOrig = ocrItems.reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0);
-    const globalNote = document.getElementById('globalNote').value.trim();
-    const exportBody = document.getElementById('exportOCRTableBody');
-    exportBody.innerHTML = '';
-
-    ocrItems.forEach((item, idx) => {
-        const price = parseFloat(item.price) || 0;
-        const qty = parseInt(item.qty) || 1;
-        const net = totalOrig > 0 ? (targetTotal / totalOrig) * price : 0;
-        
-        let netText = `Rp${net.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        if (qty > 1) {
-            netText += `<div><small style="opacity: 0.7;">(@Rp${(net/qty).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})</small></div>`;
-        }
-
-        const tr = document.createElement('tr');
-        tr.style.background = idx % 2 === 0 ? 'transparent' : 'rgba(150,100,50,.03)';
-        tr.innerHTML = `
-            <td style="border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: center; font-weight: 500;">${qty}</td>
-            <td style="border-bottom: 1px solid #e5e7eb; padding: 8px;">
-                <div style="font-weight: 600;">${item.name}</div>
-                ${item.note ? `<div style="font-size: 10px; color: #64748b; font-style: italic;">${item.note}</div>` : ''}
-                <div style="font-size: 11px; opacity: 0.7; margin-top: 2px;">👤 ${item.user || 'Umum'} (Bruto: Rp${price.toLocaleString('id-ID')})</div>
-            </td>
-            <td style="border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: right; font-weight: bold; color: var(--accent);">${netText}</td>
-        `;
-        exportBody.appendChild(tr);
-    });
-
-    document.getElementById('exportSumOriginal').innerText = 'Rp' + totalOrig.toLocaleString('id-ID');
-    document.getElementById('exportSumNet').innerText = 'Rp' + targetTotal.toLocaleString('id-ID');
-
-    const exportNoteDiv = document.getElementById('exportNoteContainer');
-    if (globalNote) {
-        exportNoteDiv.innerText = "💡 Catatan: " + globalNote;
-        exportNoteDiv.style.display = 'block';
-    } else {
-        exportNoteDiv.style.display = 'none';
-    }
-
-    const card = document.getElementById('exportCardOCR');
-    card.style.left = '0px';
-    card.style.top = '0px';
-
-    html2canvas(card, { scale: 2, useCORS: true }).then(canvas => {
-        card.style.left = '-9999px';
-        card.style.top = '-9999px';
-        let a = document.createElement('a');
-        a.download = 'rincian_netto_portrait.png';
-        a.href = canvas.toDataURL('image/png');
-        a.click();
-    });
-}
-
-async function shareOCRImage() {
-    const targetTotal = parseFloat(document.getElementById('targetTotal').value) || 0;
-    const totalOrig = ocrItems.reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0);
-    const globalNote = document.getElementById('globalNote').value.trim();
-    const exportBody = document.getElementById('exportOCRTableBody');
-    exportBody.innerHTML = '';
-
-    ocrItems.forEach((item, idx) => {
-        const price = parseFloat(item.price) || 0;
-        const qty = parseInt(item.qty) || 1;
-        const net = totalOrig > 0 ? (targetTotal / totalOrig) * price : 0;
-        
-        let netText = `Rp${net.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        if (qty > 1) {
-            netText += `<div><small style="opacity: 0.7;">(@Rp${(net/qty).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})</small></div>`;
-        }
-
-        const tr = document.createElement('tr');
-        tr.style.background = idx % 2 === 0 ? 'transparent' : 'rgba(150,100,50,.03)';
-        tr.innerHTML = `
-            <td style="border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: center; font-weight: 500;">${qty}</td>
-            <td style="border-bottom: 1px solid #e5e7eb; padding: 8px;">
-                <div style="font-weight: 600;">${item.name}</div>
-                ${item.note ? `<div style="font-size: 10px; color: #64748b; font-style: italic;">${item.note}</div>` : ''}
-                <div style="font-size: 11px; opacity: 0.7; margin-top: 2px;">👤 ${item.user || 'Umum'} (Bruto: Rp${price.toLocaleString('id-ID')})</div>
-            </td>
-            <td style="border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: right; font-weight: bold; color: var(--accent);">${netText}</td>
-        `;
-        exportBody.appendChild(tr);
-    });
-
-    document.getElementById('exportSumOriginal').innerText = 'Rp' + totalOrig.toLocaleString('id-ID');
-    document.getElementById('exportSumNet').innerText = 'Rp' + targetTotal.toLocaleString('id-ID');
-
-    const exportNoteDiv = document.getElementById('exportNoteContainer');
-    if (globalNote) {
-        exportNoteDiv.innerText = "💡 Catatan: " + globalNote;
-        exportNoteDiv.style.display = 'block';
-    } else {
-        exportNoteDiv.style.display = 'none';
-    }
-
-    const card = document.getElementById('exportCardOCR');
-    card.style.left = '0px';
-    card.style.top = '0px';
-
-    try {
-        const canvas = await html2canvas(card, { scale: 2, useCORS: true });
-        card.style.left = '-9999px';
-        card.style.top = '-9999px';
-
-        canvas.toBlob(async (blob) => {
-            if (!blob) return alert('Gagal memproses gambar.');
-            const file = new File([blob], 'rincian_netto.png', { type: 'image/png' });
-
-            try {
-                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({
-                        files: [file],
-                        title: 'Rincian Tagihan Netto',
-                        text: 'Berikut rincian tagihan netto.'
-                    });
-                    return;
-                }
-            } catch (shareError) {
-                // If the user deliberately closes the native share sheet, do not trigger a download.
-                if (shareError && shareError.name === 'AbortError') return;
-                console.warn('Share gambar tidak tersedia, beralih ke download:', shareError);
-            }
-
-            // Web Share API may be blocked by browser support or iframe permissions.
-            // Keep the action useful by downloading the generated image instead.
-            const imageUrl = URL.createObjectURL(blob);
-            const downloadLink = document.createElement('a');
-            downloadLink.href = imageUrl;
-            downloadLink.download = 'rincian_netto.png';
-            document.body.appendChild(downloadLink);
-            downloadLink.click();
-            downloadLink.remove();
-            setTimeout(() => URL.revokeObjectURL(imageUrl), 1500);
-            alert('Share gambar langsung tidak tersedia di browser atau embed ini. Gambar sudah diunduh; kamu bisa membagikannya lewat WhatsApp atau aplikasi lain.');
-        }, 'image/png');
-    } catch (err) {
-        card.style.left = '-9999px';
-        card.style.top = '-9999px';
-        console.error(err);
-        alert('Gagal memproses gambar untuk di-share.');
-    }
-}
-</script>
-</body>
-</html>
+      <section class="card results-card">
+        <div class="card-heading result-heading"><div><span class="step-label">02 / HASIL EKSTRAKSI</span><h2>Periksa daftar produk</h2><p>Kamu tetap bisa mengedit hasil scan sebelum membagikan tagihan.</p></div><button onclick="addOCRRow()" class="add-product">＋ Tambah manual</button></div>
+        <div class="table-container"><table><thead><tr><th class="text-center">Jml</th><th>Nama produk & catatan</th><th>Pemesan</th><th class="text-right">Bruto</th><th class="text-right">Netto</th><th class="text-center">Aksi</th></tr></thead><tbody id="ocrTableBody"><tr><td colspan="6" class="text-center empty-row">Belum ada data. Upload nota untuk memulai.</td></tr></tbody></table></div>
+        <div class="ocr-bottom"><div class="summary-box"><h4>↗ Rekap netto per pemesan</h4><div id="perUserSummary">Belum ada data pemesan.</div></div><div class="ocr-totals"><div><span>Total harga bruto</span><b id="ocrSumOriginal">Rp0</b></div><div><span>Total pembayaran netto</span><b id="ocrSumNet" class="text-accent">Rp0</b></div></div></div>
+        <div class="export-actions"><span>Bagikan hasil tagihan</span><div><button onclick="copyOCRSummary()">▣ Copy teks</button><button onclick="exportOCRImage()" class="primary">↓ Download gambar</button><button onclick="shareOCRImage()" class="share-button">↗ Share gambar</button></div></div>
+      </section>
+      <div id="exportCardOCR" style="padding:25px;background:#fff;color:#333;width:420px;position:absolute;top:-9999px;left:-9999px;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.1)">
+        <div style="text-align:center;border-bottom:2px dashed #e5e7eb;padding-bottom:15px;margin-bottom:15px"><h2 style="font-size:18px;font-weight:bold;color:#1f2937;margin-bottom:4px">☕ RINCIAN TAGIHAN NETTO</h2><p style="font-size:12px;color:#6b7280">Dihitung proporsional dari struk online</p></div>
+        <table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:#f8fafc;color:#475569"><th style="border-bottom:2px solid #e2e8f0;padding:8px;text-align:center;width:35px">Jml</th><th style="border-bottom:2px solid #e2e8f0;padding:8px;text-align:left">Menu, Catatan & Pemesan</th><th style="border-bottom:2px solid #e2e8f0;padding:8px;text-align:right">Netto</th></tr></thead><tbody id="exportOCRTableBody"></tbody></table>
+        <div id="exportUserSummaryBox" style="margin-top:15px;padding:10px;background:#f8fafc;border-radius:8px;font-size:12px"><div style="font-weight:bold;margin-bottom:4px;color:#1f2937">Rekap Per Pemesan:</div><div id="exportPerUserSummary"></div></div>
+        <div style="margin-top:15px;border-top:2px dashed #e5e7eb;padding-top:12px"><div style="display:flex;justify-content:space-between;font-size:13px;color:#64748b;margin-bottom:6px"><span>Total Harga Bruto:</span><span id="exportSumOriginal" style="font-weight:600">Rp0</span></div><div style="display:flex;justify-content:space-between;font-size:15px;font-weight:bold;color:#7652df"><span>Total Pembayaran Netto:</span><span id="exportSumNet">Rp0</span></div></div>
+        <div id="exportNoteContainer" style="margin-top:15px;padding:10px 12px;background:rgba(150,100,50,.08);border:1px solid rgba(150,100,50,.2);border-radius:6px;font-size:12px;color:#7652df;display:none"></div>
+        <div class="watermark" style="margin-top:15px;text-align:center;font-size:12px;color:#6b7280">☕ Generated by TwidyBill Suite<br>Made with ☕ by twidytools.my.id</div>
+      </div>
+    </div>
+  </main>
+  <footer><span class="footer-brand">T<span>WIDY</span>BILL</span><span>Part of TwidyTools ecosystem · Made with ☕</span></footer>
+</div></body></html>
