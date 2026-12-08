@@ -131,6 +131,32 @@ body.light .stat-highlight{background:rgba(255,255,255,.88);border-color:#dce2f3
  .hero-pills span{font-size:6px}
 }
 
+
+/* Precision alignment: method tabs, summary cards and detail columns share one grid */
+.nav-menu,.stats,.manual-layout{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+  column-gap:16px!important;
+}
+.nav-menu{align-items:stretch}
+.nav-btn{width:100%;min-width:0;height:100%;box-sizing:border-box}
+.stats{align-items:stretch}
+.stats>.stat{min-width:0;height:100%;box-sizing:border-box}
+/* Payment summary uses the exact same surface as the regular summary card */
+.stat-highlight,
+body.dark .stat-highlight{
+  background:linear-gradient(145deg,rgba(22,33,83,.9),rgba(13,21,58,.92))!important;
+  border-color:var(--line)!important;
+  box-shadow:0 15px 40px #02061c35!important;
+}
+body.light .stat-highlight{
+  background:rgba(255,255,255,.88)!important;
+  border-color:#dce2f3!important;
+  box-shadow:0 12px 32px rgba(55,69,120,.07)!important;
+}
+@media(max-width:600px){
+  .nav-menu,.stats,.manual-layout{column-gap:12px!important}
+}
+
 </style><body class="dark">
 <div class="app-shell">
   <header class="topbar">
