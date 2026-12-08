@@ -85,6 +85,52 @@ body.light .status-text{color:#218464}
  .hero h1{font-size:25px}.hero-art{transform:scale(.9)}
  .hero-pills span{font-size:7px}
 }
+
+/* Refinements: aligned columns, neutral total card, compact landscape mobile hero, crisp receipt export */
+.stats{grid-template-columns:1.08fr .92fr;align-items:stretch}
+.stat-highlight{background:linear-gradient(145deg,rgba(22,33,83,.9),rgba(13,21,58,.92));border-color:var(--line)}
+body.light .stat-highlight{background:rgba(255,255,255,.88);border-color:#dce2f3}
+#hasilManual #capture{opacity:1!important;color:#26304b!important;background:#fff!important;filter:none!important;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+#hasilManual #capture *{opacity:1!important;filter:none!important;text-shadow:none!important;-webkit-text-fill-color:currentColor}
+#hasilManual #capture h1,#hasilManual #capture h3{color:#202b4a!important;font-weight:800!important}
+#hasilManual #capture p{color:#45516d!important;font-weight:500}
+#hasilManual #capture .compact-item{display:block;padding:10px 12px;margin:8px 0;border:1px solid #e0e5f0;border-radius:9px;background:#f8faff;color:#27324f!important;font-size:14px;line-height:1.55;font-weight:600}
+#hasilManual #capture .compact-item b{color:#202b4a!important;font-weight:800}
+#hasilManual #capture .total{background:#eeebff!important;color:#29234e!important;border:1px solid #d8d0ff!important;padding:14px;border-radius:12px;font-weight:700}
+#hasilManual #capture .total .big,#hasilManual #capture .big{color:#5635c5!important;font-size:25px;font-weight:900!important}
+#hasilManual #capture .watermark{color:#596581!important;font-size:11px;font-weight:600;opacity:1!important}
+#hasilManual #capture .card{background:#f7f8ff!important;color:#293454!important;border:1px solid #dfe4f2!important;box-shadow:none!important}
+#hasilManual #capture .paygrid,#hasilManual #capture .paygrid p{color:#35415f!important}
+#hasilManual #capture .qris{max-width:140px;opacity:1!important;filter:none!important}
+@media(max-width:600px){
+ .hero{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(104px,.75fr)!important;align-items:center;min-height:0;height:auto;padding:13px 12px!important;margin-bottom:20px;gap:2px}
+ .hero-copy{min-width:0}
+ .hero h1{font-size:clamp(23px,6.4vw,29px)!important;line-height:1.04;letter-spacing:-1.2px;margin:9px 0 7px!important}
+ .hero p{font-size:9px!important;line-height:1.38;max-width:250px}
+ .hero .eyebrow{font-size:7px;letter-spacing:.8px;padding:5px 7px}
+ .hero-pills{gap:4px;margin-top:8px}
+ .hero-pills span{font-size:7px;padding:4px 6px}
+ .hero-art{height:112px!important;min-width:0;margin:0 -9px 0 -15px!important;transform:none!important;overflow:visible}
+ .receipt-card{width:210px;padding:12px 13px;transform:rotate(-4deg) scale(.67)!important;transform-origin:center}
+ .receipt-total{font-size:21px;margin:1px 0 7px}
+ .receipt-label{margin-top:8px;font-size:8px}
+ .receipt-line{font-size:8px;margin:4px 0}
+ .receipt-divider{margin:7px 0}
+ .receipt-foot{margin-top:7px;padding:5px 6px;font-size:7px}
+ .receipt-logo{width:18px;height:18px}
+ .receipt-top{font-size:6px}
+ .orbit-one{width:205px;height:95px}.orbit-two{width:175px;height:115px}
+ .float-chip{font-size:6px;padding:5px 6px}.chip-ai{right:-3px;top:5px}.chip-split{left:-6px;bottom:4px}
+ .stats{grid-template-columns:1.08fr .92fr!important}
+}
+@media(max-width:380px){
+ .hero{grid-template-columns:minmax(0,1.2fr) minmax(88px,.8fr)!important;padding:11px 9px!important}
+ .hero h1{font-size:22px!important}
+ .hero-art{height:100px!important}
+ .receipt-card{transform:rotate(-4deg) scale(.59)!important}
+ .hero-pills span{font-size:6px}
+}
+
 </style><body class="dark">
 <div class="app-shell">
   <header class="topbar">
