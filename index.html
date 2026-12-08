@@ -187,6 +187,23 @@ body.light .stat-highlight{
 #capture .compact-item b{font-weight:850!important}
 #capture .compact-item{font-size:14px!important;line-height:1.6!important}
 
+
+/* OCR share/download receipt: target the actual export card, not the manual preview */
+#exportCardOCR{background:#fff!important;color:#202124!important;opacity:1!important;filter:none!important;-webkit-font-smoothing:antialiased}
+#exportCardOCR table,#exportCardOCR thead,#exportCardOCR tbody,#exportCardOCR tr,
+#exportCardOCR th,#exportCardOCR td{opacity:1!important;filter:none!important;text-shadow:none!important}
+#exportCardOCR table{color:#202124!important}
+#exportCardOCR th{color:#334155!important;background:#f1f5f9!important;font-weight:800!important}
+#exportCardOCR td{color:#202124!important;background-color:transparent!important;-webkit-text-fill-color:#202124!important;font-weight:600!important}
+#exportCardOCR td *{opacity:1!important;filter:none!important;text-shadow:none!important;color:#202124!important;-webkit-text-fill-color:#202124!important}
+#exportCardOCR td div{color:#202124!important;-webkit-text-fill-color:#202124!important}
+#exportCardOCR td div[style*="font-size: 10px"]{color:#475569!important;-webkit-text-fill-color:#475569!important}
+#exportCardOCR td div[style*="font-size: 11px"]{color:#475569!important;-webkit-text-fill-color:#475569!important;font-weight:600!important}
+#exportCardOCR td small{color:#475569!important;-webkit-text-fill-color:#475569!important;font-weight:600!important}
+#exportCardOCR td:last-child{color:#5b35c9!important;-webkit-text-fill-color:#5b35c9!important;font-weight:800!important}
+#exportCardOCR #exportPerUserSummary,
+#exportCardOCR #exportPerUserSummary *{color:#202124!important;-webkit-text-fill-color:#202124!important;opacity:1!important}
+
 </style><body class="dark">
 <div class="app-shell">
   <header class="topbar">
@@ -721,7 +738,7 @@ function exportOCRImage() {
         
         let netText = `Rp${net.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
         if (qty > 1) {
-            netText += `<div><small style="opacity: 0.7;">(@Rp${(net/qty).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})</small></div>`;
+            netText += `<div><small style="opacity: 1; color: #475569; font-weight: 600;">(@Rp${(net/qty).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})</small></div>`;
         }
 
         const tr = document.createElement('tr');
@@ -731,7 +748,7 @@ function exportOCRImage() {
             <td style="border-bottom: 1px solid #e5e7eb; padding: 8px;">
                 <div style="font-weight: 600;">${item.name}</div>
                 ${item.note ? `<div style="font-size: 10px; color: #64748b; font-style: italic;">${item.note}</div>` : ''}
-                <div style="font-size: 11px; opacity: 0.7; margin-top: 2px;">👤 ${item.user || 'Umum'} (Bruto: Rp${price.toLocaleString('id-ID')})</div>
+                <div style="font-size: 11px; color: #475569; opacity: 1; font-weight: 600; margin-top: 2px;">👤 ${item.user || 'Umum'} (Bruto: Rp${price.toLocaleString('id-ID')})</div>
             </td>
             <td style="border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: right; font-weight: bold; color: var(--accent);">${netText}</td>
         `;
@@ -753,7 +770,7 @@ function exportOCRImage() {
     card.style.left = '0px';
     card.style.top = '0px';
 
-    html2canvas(card, { scale: 2, useCORS: true }).then(canvas => {
+    html2canvas(card, { scale: 3, useCORS: true, backgroundColor: '#ffffff', logging: false }).then(canvas => {
         card.style.left = '-9999px';
         card.style.top = '-9999px';
         let a = document.createElement('a');
@@ -777,7 +794,7 @@ async function shareOCRImage() {
         
         let netText = `Rp${net.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
         if (qty > 1) {
-            netText += `<div><small style="opacity: 0.7;">(@Rp${(net/qty).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})</small></div>`;
+            netText += `<div><small style="opacity: 1; color: #475569; font-weight: 600;">(@Rp${(net/qty).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})</small></div>`;
         }
 
         const tr = document.createElement('tr');
@@ -787,7 +804,7 @@ async function shareOCRImage() {
             <td style="border-bottom: 1px solid #e5e7eb; padding: 8px;">
                 <div style="font-weight: 600;">${item.name}</div>
                 ${item.note ? `<div style="font-size: 10px; color: #64748b; font-style: italic;">${item.note}</div>` : ''}
-                <div style="font-size: 11px; opacity: 0.7; margin-top: 2px;">👤 ${item.user || 'Umum'} (Bruto: Rp${price.toLocaleString('id-ID')})</div>
+                <div style="font-size: 11px; color: #475569; opacity: 1; font-weight: 600; margin-top: 2px;">👤 ${item.user || 'Umum'} (Bruto: Rp${price.toLocaleString('id-ID')})</div>
             </td>
             <td style="border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: right; font-weight: bold; color: var(--accent);">${netText}</td>
         `;
@@ -810,7 +827,7 @@ async function shareOCRImage() {
     card.style.top = '0px';
 
     try {
-        const canvas = await html2canvas(card, { scale: 2, useCORS: true });
+        const canvas = await html2canvas(card, { scale: 3, useCORS: true, backgroundColor: '#ffffff', logging: false });
         card.style.left = '-9999px';
         card.style.top = '-9999px';
 
