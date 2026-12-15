@@ -204,6 +204,51 @@ body.light .stat-highlight{
 #exportCardOCR #exportPerUserSummary,
 #exportCardOCR #exportPerUserSummary *{color:#202124!important;-webkit-text-fill-color:#202124!important;opacity:1!important}
 
+
+/* OCR editor: compact stacked item cards for narrow phones and embedded iframes */
+@media (max-width:700px){
+  .results-card{min-width:0;overflow:hidden}
+  .results-card .card-heading{gap:10px;align-items:flex-start}
+  .results-card .card-heading h2{font-size:18px}
+  .results-card .card-heading p{max-width:260px;font-size:11px;line-height:1.55}
+  .results-card .add-product{flex:0 0 auto;padding:9px 10px;font-size:10px;white-space:nowrap}
+  .results-card .table-container{overflow:visible;border:0;border-radius:0}
+  .results-card .table-container>table,
+  .results-card .table-container>table thead,
+  .results-card .table-container>table tbody{display:block;width:100%;min-width:0}
+  .results-card .table-container>table thead{display:none}
+  .results-card .table-container>table tbody tr{
+    display:grid;grid-template-columns:42px minmax(0,1fr);gap:7px 9px;
+    width:100%;padding:11px;margin:0 0 10px;
+    border:1px solid var(--line);border-radius:12px;
+    background:rgba(255,255,255,.025);box-sizing:border-box;
+  }
+  .results-card .table-container>table tbody td{
+    display:block;min-width:0;width:auto;padding:0;border:0;text-align:left!important;
+    box-sizing:border-box;font-size:11px;
+  }
+  .results-card .table-container>table tbody td:nth-child(1){grid-column:1;grid-row:1 / span 3;align-self:start}
+  .results-card .table-container>table tbody td:nth-child(2){grid-column:2;grid-row:1}
+  .results-card .table-container>table tbody td:nth-child(3){grid-column:2;grid-row:2}
+  .results-card .table-container>table tbody td:nth-child(4){grid-column:2;grid-row:3}
+  .results-card .table-container>table tbody td:nth-child(5){grid-column:2;grid-row:4;font-weight:800;padding-top:5px}
+  .results-card .table-container>table tbody td:nth-child(6){grid-column:1;grid-row:4;align-self:center}
+  .results-card .table-input{display:block;width:100%;max-width:none;min-width:0;height:38px;padding:8px 9px;font-size:13px!important;box-sizing:border-box}
+  .results-card .table-input.qty{width:100%;height:38px;text-align:center}
+  .results-card .table-input.price{width:100%}
+  .results-card .table-container>table tbody td:nth-child(2) .table-input+input{margin-top:5px}
+  .results-card .table-container>table tbody td:nth-child(3)::before{content:"PEMESAN";display:block;margin:0 0 4px;color:#9eabd2;font-size:9px;font-weight:800;letter-spacing:.7px}
+  .results-card .table-container>table tbody td:nth-child(4)::before{content:"HARGA BRUTO";display:block;margin:0 0 4px;color:#9eabd2;font-size:9px;font-weight:800;letter-spacing:.7px}
+  .results-card .table-container>table tbody td:nth-child(5)::before{content:"NETTO";display:block;margin:0 0 3px;color:#b99aff;font-size:9px;font-weight:800;letter-spacing:.7px}
+  .results-card .table-container>table tbody td:nth-child(5){overflow-wrap:anywhere}
+  .results-card .delete-row{width:34px;height:34px}
+  .results-card .ocr-bottom{grid-template-columns:1fr;gap:9px}
+  .results-card .summary-box,#perUserSummary{font-size:12px!important}
+  .results-card .ocr-totals{padding:12px}
+  .results-card .export-actions>div{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .results-card .export-actions>div button{min-width:0}
+}
+
 </style><body class="dark">
 <div class="app-shell">
   <header class="topbar">
